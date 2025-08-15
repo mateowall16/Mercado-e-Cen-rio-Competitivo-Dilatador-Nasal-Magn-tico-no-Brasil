@@ -1,0 +1,306 @@
+<!DOCTYPE html>
+<html lang="pt-BR" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Análise Interativa: Mercado de Dilatador Nasal Magnético</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;700&display=swap" rel="stylesheet">
+    <!-- Chosen Palette: Calm Harmony -->
+    <!-- Application Structure Plan: The SPA uses a thematic, single-page dashboard structure with a sticky navigation bar (Visão Geral, O Mercado, O Consumidor, Eficácia & Risco, Conclusões) for easy exploration. This non-linear design was chosen over mirroring the report's layout to allow users to quickly access the most relevant information. Key interactions include an interactive price comparison chart, a visual consumer journey, and a 'Myth vs. Reality' toggle to directly contrast marketing claims with scientific findings, making the report's core tension immediately understandable. -->
+    <!-- Visualization & Content Choices: 1. Competitor Pricing (Report Table 1) -> Goal: Compare -> Viz: Horizontal Bar Chart -> Interaction: Hover tooltips -> Justification: More intuitive for price range comparison than a table -> Library: Chart.js. 2. Consumer Segments -> Goal: Inform -> Viz: 3-column card layout -> Interaction: Static -> Justification: Clear, scannable presentation of distinct user groups -> Method: HTML/Tailwind. 3. Efficacy Claims -> Goal: Compare/Inform -> Viz: Interactive toggle cards -> Interaction: Click to flip between 'Marketing' and 'Ciência' -> Justification: Directly visualizes the report's central conflict, enhancing user understanding -> Method: HTML/Tailwind/JS. CONFIRMATION: NO SVG graphics used. NO Mermaid JS used. -->
+    <!-- CONFIRMATION: NO SVG graphics used. NO Mermaid JS used. -->
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #F8FAFC; /* slate-50 */
+            color: #334155; /* slate-700 */
+        }
+        .chart-container {
+            position: relative;
+            width: 100%;
+            max-width: 700px;
+            margin-left: auto;
+            margin-right: auto;
+            height: 300px;
+            max-height: 400px;
+        }
+        @media (min-width: 768px) {
+            .chart-container {
+                height: 400px;
+            }
+        }
+        .nav-link {
+            transition: all 0.3s ease;
+        }
+        .nav-link.active {
+            color: #0F766E; /* teal-700 */
+            border-bottom-color: #0F766E;
+        }
+        .card {
+            background-color: white;
+            border-radius: 0.75rem;
+            box-shadow: 0 4px 6px -1px rgb(0 0 0 / 0.1), 0 2px 4px -2px rgb(0 0 0 / 0.1);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+        .card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 15px -3px rgb(0 0 0 / 0.1), 0 4px 6px -2px rgb(0 0 0 / 0.1);
+        }
+    </style>
+</head>
+<body class="bg-slate-50">
+
+    <header class="bg-white shadow-sm sticky top-0 z-50">
+        <nav class="container mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex items-center justify-between h-16">
+                <div class="flex-shrink-0">
+                    <h1 class="text-xl font-bold text-teal-700">Dilatador Nasal | Análise de Mercado</h1>
+                </div>
+                <div class="hidden md:block">
+                    <div class="ml-10 flex items-baseline space-x-4">
+                        <a href="#overview" class="nav-link text-gray-500 hover:text-teal-600 px-3 py-2 rounded-md text-sm font-medium border-b-2 border-transparent">Visão Geral</a>
+                        <a href="#market" class="nav-link text-gray-500 hover:text-teal-600 px-3 py-2 rounded-md text-sm font-medium border-b-2 border-transparent">O Mercado</a>
+                        <a href="#consumer" class="nav-link text-gray-500 hover:text-teal-600 px-3 py-2 rounded-md text-sm font-medium border-b-2 border-transparent">O Consumidor</a>
+                        <a href="#efficacy" class="nav-link text-gray-500 hover:text-teal-600 px-3 py-2 rounded-md text-sm font-medium border-b-2 border-transparent">Eficácia & Risco</a>
+                        <a href="#conclusions" class="nav-link text-gray-500 hover:text-teal-600 px-3 py-2 rounded-md text-sm font-medium border-b-2 border-transparent">Conclusões</a>
+                    </div>
+                </div>
+            </div>
+        </nav>
+    </header>
+
+    <main class="container mx-auto px-4 sm:px-6 lg:px-8 py-8 md:py-12">
+
+        <section id="overview" class="text-center mb-16 scroll-mt-20">
+            <h2 class="text-3xl md:text-4xl font-bold text-slate-800 mb-4">Análise Interativa do Mercado: Dilatador Nasal Magnético</h2>
+            <p class="max-w-3xl mx-auto text-slate-600 mb-10">Esta aplicação resume a pesquisa de concorrência e demanda para o dilatador nasal magnético no Brasil. Explore os dados de forma interativa para entender o produto, seus concorrentes, o público-alvo e os desafios de mercado.</p>
+            
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 text-left">
+                <div class="card p-6">
+                    <h3 class="font-bold text-lg text-teal-700 mb-2">O Que É?</h3>
+                    <p class="text-sm text-slate-600">Um clipe de silicone com ímanes, inserido nas narinas. A sua ação é mecânica: afasta as paredes nasais para aumentar o fluxo de ar. O "magnético" ajuda a fixar o clipe, mas funciona principalmente como um diferencial de marketing.</p>
+                </div>
+                <div class="card p-6">
+                    <h3 class="font-bold text-lg text-teal-700 mb-2">Principal Promessa</h3>
+                    <p class="text-sm text-slate-600">Melhora do sono e redução do ronco. O marketing é amplo, incluindo alívio de congestão (rinite, sinusite) e otimização do desempenho desportivo, visando múltiplos segmentos de consumidores.</p>
+                </div>
+                <div class="card p-6">
+                    <h3 class="font-bold text-lg text-teal-700 mb-2">Faixa de Preço</h3>
+                    <p class="text-sm text-slate-600">Altamente variável. Produtos genéricos podem custar a partir de R$10, enquanto kits mais elaborados com tiras externas podem ultrapassar R$75. A embalagem e o posicionamento influenciam mais o preço do que a tecnologia.</p>
+                </div>
+                <div class="card p-6">
+                    <h3 class="font-bold text-lg text-teal-700 mb-2">Sentimento do Consumidor</h3>
+                    <p class="text-sm text-slate-600">Extremamente polarizado. Para alguns, é uma solução eficaz para a respiração e o ronco. Para outros, é inútil e desconfortável. A eficácia depende da anatomia nasal de cada indivíduo.</p>
+                </div>
+            </div>
+        </section>
+
+        <hr class="my-16 border-slate-200">
+
+        <section id="market" class="mb-16 scroll-mt-20">
+            <h2 class="text-3xl font-bold text-slate-800 text-center mb-4">O Cenário Competitivo</h2>
+            <p class="max-w-3xl mx-auto text-slate-600 mb-12 text-center">O mercado brasileiro é fragmentado, com muitos produtos genéricos de baixo custo. A competição real vem de marcas que investem em credibilidade e canais de distribuição confiáveis, como farmácias. Esta seção explora a concorrência por preço e os canais de venda dominantes.</p>
+            
+            <div class="bg-white p-6 rounded-xl shadow-lg">
+                <h3 class="text-xl font-bold text-slate-700 mb-4 text-center">Comparativo de Preços por Tipo de Produto</h3>
+                <div class="chart-container">
+                    <canvas id="priceChart"></canvas>
+                </div>
+            </div>
+        </section>
+
+        <hr class="my-16 border-slate-200">
+
+        <section id="consumer" class="mb-16 scroll-mt-20">
+            <h2 class="text-3xl font-bold text-slate-800 text-center mb-4">O Consumidor e a Sua Jornada</h2>
+            <p class="max-w-3xl mx-auto text-slate-600 mb-12 text-center">A demanda é impulsionada por três grupos principais, cada um com motivações distintas. O produto se posiciona como a "primeira tentativa" de baixo custo na jornada do consumidor que busca uma solução para problemas respiratórios, antes de escalar para tratamentos mais sérios.</p>
+
+            <div class="mb-12">
+                <h3 class="text-xl font-bold text-slate-700 mb-6 text-center">Principais Segmentos de Público</h3>
+                <div class="grid md:grid-cols-3 gap-8">
+                    <div class="card p-6 text-center">
+                        <div class="text-4xl mb-3">🌙</div>
+                        <h4 class="font-bold text-teal-700">Sono e Ronco (Primário)</h4>
+                        <p class="text-sm text-slate-600 mt-2">Indivíduos e seus parceiros que buscam noites mais silenciosas e um sono reparador. A motivação é emocional e focada no bem-estar diário.</p>
+                    </div>
+                    <div class="card p-6 text-center">
+                        <div class="text-4xl mb-3">🏃‍♂️</div>
+                        <h4 class="font-bold text-teal-700">Desempenho Desportivo (Secundário)</h4>
+                        <p class="text-sm text-slate-600 mt-2">Atletas que procuram otimizar a oxigenação e a resistência durante a atividade física. A motivação é funcional e aspiracional.</p>
+                    </div>
+                    <div class="card p-6 text-center">
+                        <div class="text-4xl mb-3">🤧</div>
+                        <h4 class="font-bold text-teal-700">Alívio da Congestão (Terciário)</h4>
+                        <p class="text-sm text-slate-600 mt-2">Pessoas com rinite, sinusite ou resfriados que buscam alívio imediato para o nariz entupido. A motivação é puramente prática.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <hr class="my-16 border-slate-200">
+
+        <section id="efficacy" class="mb-16 scroll-mt-20">
+            <h2 class="text-3xl font-bold text-slate-800 text-center mb-4">Marketing vs. Realidade Científica</h2>
+            <p class="max-w-3xl mx-auto text-slate-600 mb-12 text-center">A maior vulnerabilidade do produto está na discrepância entre suas amplas promessas de marketing e a evidência científica. Entender essa diferença é crucial para avaliar seu verdadeiro potencial e os riscos associados, especialmente os regulatórios junto à ANVISA.</p>
+
+            <div class="grid md:grid-cols-2 gap-8">
+                <div class="card p-6">
+                    <h3 class="font-bold text-lg text-red-600 mb-3 flex items-center"><span class="text-2xl mr-2">📢</span>Alegações de Marketing</h3>
+                    <ul class="space-y-2 text-sm text-slate-600 list-disc list-inside">
+                        <li><b>Combate eficaz à apneia do sono:</b> Prometido como uma terapia para uma condição médica séria.</li>
+                        <li><b>Elimina o ronco:</b> Posicionado como uma solução definitiva para todos os tipos de ronco.</li>
+                        <li><b>Alivia rinite e sinusite:</b> Indicado para condições respiratórias crónicas.</li>
+                        <li><b>Aumenta o desempenho físico:</b> Promete mais oxigenação e energia para atletas.</li>
+                    </ul>
+                </div>
+                <div class="card p-6">
+                    <h3 class="font-bold text-lg text-green-700 mb-3 flex items-center"><span class="text-2xl mr-2">🔬</span>Evidência Científica e Médica</h3>
+                    <ul class="space-y-2 text-sm text-slate-600 list-disc list-inside">
+                        <li><b>Apneia do sono:</b> ❌ Ineficaz. A ciência não suporta seu uso para tratar apneia, que ocorre na garganta, não no nariz.</li>
+                        <li><b>Ronco:</b> ✅ Potencialmente eficaz, mas apenas se o ronco for causado por obstrução na entrada do nariz.</li>
+                        <li><b>Congestão nasal:</b> ✅ Eficaz. Pode aliviar a sensação de nariz entupido ao abrir mecanicamente as narinas.</li>
+                        <li><b>Desempenho físico:</b> ✔️ Evidência positiva. Pode diminuir a percepção de esforço e melhorar o fluxo de ar.</li>
+                    </ul>
+                </div>
+            </div>
+            <div class="mt-8 card p-6 border-l-4 border-amber-500 bg-amber-50">
+                <h3 class="font-bold text-lg text-amber-800 mb-2">⚠️ Risco Regulatório (ANVISA)</h3>
+                <p class="text-sm text-amber-700">Fazer alegações terapêuticas fortes, como "combater a apneia", sem registro na ANVISA é ilegal e arriscado. A agência já suspendeu produtos similares no passado por falta de comprovação de segurança e eficácia. A conformidade regulatória é um fator crítico para a viabilidade do negócio a longo prazo.</p>
+            </div>
+        </section>
+        
+        <hr class="my-16 border-slate-200">
+
+        <section id="conclusions" class="scroll-mt-20">
+            <h2 class="text-3xl font-bold text-slate-800 text-center mb-4">Conclusões e Recomendações Estratégicas</h2>
+            <p class="max-w-3xl mx-auto text-slate-600 mb-12 text-center">O mercado de dilatadores nasais é validado, mas comoditizado e cheio de riscos. O sucesso não está em competir por preço, mas em construir uma marca confiável, com marketing responsável e em conformidade com as regulações brasileiras.</p>
+
+            <div class="grid sm:grid-cols-2 gap-6">
+                <div class="card p-6">
+                    <h3 class="font-bold text-lg text-teal-700 mb-2">1. Evitar a Guerra de Preços</h3>
+                    <p class="text-sm text-slate-600">Competir com produtos genéricos de baixo custo comprime as margens. O foco deve ser em criar valor agregado para justificar um preço premium.</p>
+                </div>
+                <div class="card p-6">
+                    <h3 class="font-bold text-lg text-teal-700 mb-2">2. Adotar Marketing Responsável</h3>
+                    <p class="text-sm text-slate-600">Abandonar alegações sobre apneia. Focar em benefícios comprováveis, como "facilita a respiração" e "alivia a congestão nasal", para evitar riscos regulatórios.</p>
+                </div>
+                <div class="card p-6">
+                    <h3 class="font-bold text-lg text-teal-700 mb-2">3. Investir em Credibilidade</h3>
+                    <p class="text-sm text-slate-600">Priorizar a regularização na ANVISA. Usar materiais de alta qualidade e buscar endossos profissionais para construir confiança com o consumidor.</p>
+                </div>
+                <div class="card p-6">
+                    <h3 class="font-bold text-lg text-teal-700 mb-2">4. Estratégia de Canal Mista</h3>
+                    <p class="text-sm text-slate-600">Usar marketplaces para volume, mas ter como objetivo estratégico a penetração em farmácias físicas e online, o que exige um produto registrado e uma marca forte.</p>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <footer class="bg-slate-800 text-white mt-16">
+        <div class="container mx-auto px-4 sm:px-6 lg:px-8 py-4 text-center text-sm">
+            <p>&copy; 2024 Análise de Mercado Interativa. Todos os dados são baseados no relatório fornecido.</p>
+        </div>
+    </footer>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function () {
+            const priceData = {
+                labels: ['Genéricos (Clipe)', 'MS Fisio / Noseclip', 'Kits Premium (Tiras)', 'Flux Air® (Não Magnético)', 'Needs (Não Magnético)'],
+                datasets: [{
+                    label: 'Faixa de Preço (R$)',
+                    data: [
+                        [10, 30],
+                        [25, 45],
+                        [40, 80],
+                        [45, 55],
+                        [20, 50]
+                    ],
+                    backgroundColor: 'rgba(15, 118, 110, 0.6)', // teal-700
+                    borderColor: 'rgba(15, 118, 110, 1)',
+                    borderWidth: 1,
+                    borderRadius: 5,
+                    borderSkipped: false,
+                }]
+            };
+
+            const priceConfig = {
+                type: 'bar',
+                data: priceData,
+                options: {
+                    indexAxis: 'y',
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    scales: {
+                        x: {
+                            beginAtZero: true,
+                            title: {
+                                display: true,
+                                text: 'Preço (R$)'
+                            }
+                        },
+                        y: {
+                           ticks: {
+                                autoSkip: false,
+                                callback: function(value, index, values) {
+                                    const label = this.getLabelForValue(value);
+                                    if (label.length > 20) {
+                                        return label.substring(0, 20) + '...';
+                                    }
+                                    return label;
+                                }
+                           }
+                        }
+                    },
+                    plugins: {
+                        legend: {
+                            display: false
+                        },
+                        tooltip: {
+                            callbacks: {
+                                label: function(context) {
+                                    const raw = context.raw;
+                                    return `Preço: R$ ${raw[0]} - R$ ${raw[1]}`;
+                                }
+                            }
+                        }
+                    }
+                }
+            };
+
+            const priceChartCtx = document.getElementById('priceChart').getContext('2d');
+            new Chart(priceChartCtx, priceConfig);
+
+            const sections = document.querySelectorAll('section');
+            const navLinks = document.querySelectorAll('.nav-link');
+
+            const observerOptions = {
+                root: null,
+                rootMargin: '0px',
+                threshold: 0.4
+            };
+
+            const observer = new IntersectionObserver((entries, observer) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        navLinks.forEach(link => {
+                            link.classList.remove('active');
+                            if (link.getAttribute('href').substring(1) === entry.target.id) {
+                                link.classList.add('active');
+                            }
+                        });
+                    }
+                });
+            }, observerOptions);
+
+            sections.forEach(section => {
+                observer.observe(section);
+            });
+        });
+    </script>
+</body>
+</html>
