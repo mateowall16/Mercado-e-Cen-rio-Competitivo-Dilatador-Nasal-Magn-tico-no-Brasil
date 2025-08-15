@@ -10,7 +10,7 @@
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;700&display=swap" rel="stylesheet">
     <!-- Chosen Palette: Calm Harmony -->
-    <!-- Application Structure Plan: The SPA uses a thematic, single-page dashboard structure with a sticky navigation bar (Visão Geral, O Mercado, O Consumidor, Eficácia & Risco, Conclusões) for easy exploration. This non-linear design was chosen over mirroring the report's layout to allow users to quickly access the most relevant information. Key interactions include an interactive price comparison chart, a visual consumer journey, and a 'Myth vs. Reality' toggle to directly contrast marketing claims with scientific findings, making the report's core tension immediately understandable. -->
+    <!-- Application Structure Plan: The SPA uses a thematic, single-page dashboard structure with a sticky navigation bar (Visão Geral, Resumo, O Mercado, O Consumidor, Eficácia & Risco, Conclusões) for easy exploration. This non-linear design was chosen over mirroring the report's layout to allow users to quickly access the most relevant information. Key interactions include an interactive price comparison chart, a visual consumer journey, and a 'Myth vs. Reality' toggle to directly contrast marketing claims with scientific findings, making the report's core tension immediately understandable. -->
     <!-- Visualization & Content Choices: 1. Competitor Pricing (Report Table 1) -> Goal: Compare -> Viz: Horizontal Bar Chart -> Interaction: Hover tooltips -> Justification: More intuitive for price range comparison than a table -> Library: Chart.js. 2. Consumer Segments -> Goal: Inform -> Viz: 3-column card layout -> Interaction: Static -> Justification: Clear, scannable presentation of distinct user groups -> Method: HTML/Tailwind. 3. Efficacy Claims -> Goal: Compare/Inform -> Viz: Interactive toggle cards -> Interaction: Click to flip between 'Marketing' and 'Ciência' -> Justification: Directly visualizes the report's central conflict, enhancing user understanding -> Method: HTML/Tailwind/JS. CONFIRMATION: NO SVG graphics used. NO Mermaid JS used. -->
     <!-- CONFIRMATION: NO SVG graphics used. NO Mermaid JS used. -->
     <style>
@@ -63,6 +63,7 @@
                 <div class="hidden md:block">
                     <div class="ml-10 flex items-baseline space-x-4">
                         <a href="#overview" class="nav-link text-gray-500 hover:text-teal-600 px-3 py-2 rounded-md text-sm font-medium border-b-2 border-transparent">Visão Geral</a>
+                        <a href="#summary" class="nav-link text-gray-500 hover:text-teal-600 px-3 py-2 rounded-md text-sm font-medium border-b-2 border-transparent">Resumo</a>
                         <a href="#market" class="nav-link text-gray-500 hover:text-teal-600 px-3 py-2 rounded-md text-sm font-medium border-b-2 border-transparent">O Mercado</a>
                         <a href="#consumer" class="nav-link text-gray-500 hover:text-teal-600 px-3 py-2 rounded-md text-sm font-medium border-b-2 border-transparent">O Consumidor</a>
                         <a href="#efficacy" class="nav-link text-gray-500 hover:text-teal-600 px-3 py-2 rounded-md text-sm font-medium border-b-2 border-transparent">Eficácia & Risco</a>
@@ -95,6 +96,33 @@
                 <div class="card p-6">
                     <h3 class="font-bold text-lg text-teal-700 mb-2">Sentimento do Consumidor</h3>
                     <p class="text-sm text-slate-600">Extremamente polarizado. Para alguns, é uma solução eficaz para a respiração e o ronco. Para outros, é inútil e desconfortável. A eficácia depende da anatomia nasal de cada indivíduo.</p>
+                </div>
+            </div>
+        </section>
+
+        <hr class="my-16 border-slate-200">
+
+        <section id="summary" class="mb-16 scroll-mt-20">
+            <h2 class="text-3xl font-bold text-slate-800 text-center mb-4">Resumo: Concorrência e Demanda</h2>
+            <p class="max-w-3xl mx-auto text-slate-600 mb-12 text-center">Uma visão objetiva do cenário competitivo e do interesse do consumidor pelo dilatador nasal magnético no Brasil.</p>
+            <div class="grid md:grid-cols-2 gap-8">
+                <div class="card p-6">
+                    <h3 class="font-bold text-lg text-red-600 mb-3 flex items-center"><span class="text-2xl mr-2">⚔️</span>Concorrência</h3>
+                    <ul class="space-y-3 text-sm text-slate-600 list-disc list-inside">
+                        <li><b>Mercado Fragmentado:</b> Dominado por produtos genéricos e de baixo custo, com competição acirrada por preço.</li>
+                        <li><b>Canais de Venda:</b> Principalmente online (Mercado Livre, Shopee). Presença limitada em farmácias físicas.</li>
+                        <li><b>Concorrentes-Chave:</b> Outros clipes magnéticos, tiras nasais adesivas (Needs) e dilatadores internos não magnéticos (Flux Air®).</li>
+                        <li><b>Fator de Sucesso:</b> Construir uma marca de confiança é mais importante do que ter o menor preço.</li>
+                    </ul>
+                </div>
+                <div class="card p-6">
+                    <h3 class="font-bold text-lg text-green-700 mb-3 flex items-center"><span class="text-2xl mr-2">📈</span>Demanda</h3>
+                    <ul class="space-y-3 text-sm text-slate-600 list-disc list-inside">
+                        <li><b>Alto Interesse Online:</b> Grande volume de buscas por termos como "anti ronco" e "aparelho para parar de roncar".</li>
+                        <li><b>Público Principal:</b> Pessoas que buscam solução para o ronco e melhora do sono (segmento primário).</li>
+                        <li><b>Outros Públicos:</b> Atletas (desempenho) e pessoas com congestão nasal (alívio).</li>
+                        <li><b>Jornada do Consumidor:</b> É uma "primeira tentativa" de baixo custo antes de buscar soluções médicas mais sérias.</li>
+                    </ul>
                 </div>
             </div>
         </section>
